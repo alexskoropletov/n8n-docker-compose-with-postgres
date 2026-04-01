@@ -1,6 +1,11 @@
 ENV_FILE := .env
 COMPOSE_FILE := docker-compose.yml
-DOCKER_COMPOSE := docker compose --env-file $(ENV_FILE) -f $(COMPOSE_FILE)
+DOCKER_COMPOSE := docker compose -f $(COMPOSE_FILE)
+
+ifneq (,$(wildcard $(ENV_FILE)))
+include $(ENV_FILE)
+export
+endif
 
 .PHONY: help init up down restart logs ps pull config
 
